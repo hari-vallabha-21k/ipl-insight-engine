@@ -1,0 +1,53 @@
+# Full-stack local development.
+#
+# Brings up PostgreSQL, the API, and the nginx-served frontend. The API waits for
+# the database to be healthy before starting. This mirrors the production
+# topology (frontend -> API -> Postgres) closely enough to catch wiring problems
+# locally, while production swaps the postgres service for managed Neon.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ipl
+      POSTGRES_PASSWORD: ipl
+      POSTGRES_DB: ipl_insight
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipl -d ipl_insight"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://ipl:ipl@db:5432/ipl_insight
+      MODELS_DIR: /app/models
+      ENVIRONMENT: development
+      # GEMINI_API_KEY: ${GEMINI_API_KEY:-}   # uncomment to enable Gemini
+    volumes:
+      # Mount trained model artefacts read-only so the container need not retrain.
+      - ./models:/app/models:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

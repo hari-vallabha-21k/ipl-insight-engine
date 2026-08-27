@@ -1,0 +1,28 @@
+# Render blueprint for the API service.
+#
+# The database is NOT provisioned here -- it is managed Neon Postgres, wired in
+# through the DATABASE_URL secret. This keeps the warehouse on a Postgres host
+# built for it (branching, autoscaling storage) and lets Render run only the
+# stateless API, which is what Render is good at.
+services:
+  - type: web
+    name: ipl-insight-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false            # set in the Render dashboard to the Neon connection string
+      - key: MODELS_DIR
+        value: /app/models
+      - key: ENVIRONMENT
+        value: production
+      - key: FRONTEND_ORIGIN
+        sync: false            # set to the deployed Vercel URL for CORS
+      - key: GEMINI_API_KEY
+        sync: false            # optional; enables Gemini phrasing when present
+      - key: GEMINI_MODEL
+        value: gemini-1.5-flash

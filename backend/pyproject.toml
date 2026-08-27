@@ -1,0 +1,29 @@
+[tool.pytest.ini_options]
+# Tests live in tests/; conftest is importable so tests can `from conftest import`.
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: requires the live PostgreSQL warehouse (skipped when unavailable)",
+]
+filterwarnings = [
+    # The TestClient httpx deprecation is upstream and not actionable here.
+    "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/models/*", "app/analytics/train.py", "*/alembic/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["B008"]  # FastAPI Depends() in defaults is the intended pattern
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_ignores = true
+ignore_missing_imports = true

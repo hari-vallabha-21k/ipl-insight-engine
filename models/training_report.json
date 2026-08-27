@@ -1,0 +1,118 @@
+{
+  "expected_runs": {
+    "mean_innings_total": 172.61,
+    "xr_over1_0down": 172.61
+  },
+  "win_probability": {
+    "train": {
+      "n": 6648,
+      "base_rate": 0.4207,
+      "log_loss": 0.3365,
+      "brier": 0.1081,
+      "auc": 0.9377,
+      "accuracy": 0.8404,
+      "ece": 0.069
+    },
+    "validation_uncalibrated": {
+      "n": 1642,
+      "base_rate": 0.2698,
+      "log_loss": 0.3752,
+      "brier": 0.1249,
+      "auc": 0.9299,
+      "accuracy": 0.8228,
+      "ece": 0.1425
+    },
+    "validation": {
+      "n": 1642,
+      "base_rate": 0.2698,
+      "log_loss": 0.3022,
+      "brier": 0.0993,
+      "auc": 0.9299,
+      "accuracy": 0.8453,
+      "ece": 0.0706
+    },
+    "calibration": [
+      {
+        "bin": "0.0-0.1",
+        "n": 647,
+        "predicted": 0.0277,
+        "observed": 0.0046,
+        "gap": 0.0231
+      },
+      {
+        "bin": "0.1-0.2",
+        "n": 216,
+        "predicted": 0.1456,
+        "observed": 0.125,
+        "gap": 0.0206
+      },
+      {
+        "bin": "0.2-0.3",
+        "n": 125,
+        "predicted": 0.249,
+        "observed": 0.144,
+        "gap": 0.105
+      },
+      {
+        "bin": "0.3-0.4",
+        "n": 99,
+        "predicted": 0.3465,
+        "observed": 0.2323,
+        "gap": 0.1142
+      },
+      {
+        "bin": "0.4-0.5",
+        "n": 60,
+        "predicted": 0.4555,
+        "observed": 0.5,
+        "gap": -0.0445
+      },
+      {
+        "bin": "0.5-0.6",
+        "n": 74,
+        "predicted": 0.5533,
+        "observed": 0.3784,
+        "gap": 0.1749
+      },
+      {
+        "bin": "0.6-0.7",
+        "n": 64,
+        "predicted": 0.6569,
+        "observed": 0.4219,
+        "gap": 0.235
+      },
+      {
+        "bin": "0.7-0.8",
+        "n": 79,
+        "predicted": 0.7495,
+        "observed": 0.4684,
+        "gap": 0.2811
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 88,
+        "predicted": 0.8509,
+        "observed": 0.6818,
+        "gap": 0.169
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 190,
+        "predicted": 0.977,
+        "observed": 1.0,
+        "gap": -0.023
+      }
+    ],
+    "odds_ratios": {
+      "balls_remaining": 51.876858184834276,
+      "wickets_in_hand": 0.5280538948983222,
+      "runs_required": 0.03133463234568726,
+      "required_run_rate": 0.0880294534549474,
+      "current_run_rate": 1.1464518795061573,
+      "runs_required_per_wicket": 0.41260192986810457
+    },
+    "converged": true,
+    "n_iterations": 8,
+    "effective_sample_innings": 84
+  }
+}

@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.local
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Source datasets are licensed by their publisher and are not redistributed
+# here. See README > Data setup. Generated fixtures are also excluded.
+data/raw/*.csv
+data/processed/*
+!data/**/.gitkeep
+
+node_modules/
+dist/
+build/
+.DS_Store
